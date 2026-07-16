@@ -1,0 +1,34 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "aa13ebff-5f3e-4b32-826e-39a992d827ca",
+        "clusterUri": "https://trd-ts02ykd71k22zu8qnx.z7.kusto.fabric.microsoft.com",
+        "type": "Fabric",
+        "databaseItemId": "c46ec449-5b2d-4d67-a9d7-b4f1ad721787"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "e58c7f87-795b-4083-8258-be3e4361378a",
+        "content": "//***********************************************************************************************************\n// Here are two articles to help you get started with KQL:\n// KQL reference guide - https://aka.ms/KQLguide\n// SQL - KQL conversions - https://aka.ms/sqlcheatsheet\n//***********************************************************************************************************\n\n// Use \"take\" to view a sample number of records in the table and check the data.\nstock\n| take 100\n\n// See how many records are in the table.\nstock\n| count\n\n// This query returns the number of ingestions per hour in the given table.\nstock\n| summarize IngestionCount = count() by bin(ingestion_time(), 1h)\n\nselect * from stock\n\n",
+        "title": "Tab",
+        "dataSourceId": "aa13ebff-5f3e-4b32-826e-39a992d827ca"
+      },
+      {
+        "id": "4ac90cee-367d-4c2d-8014-1feb185ff798",
+        "content": "-- See how many records are in the table.\nselect count_big(*) from stock\n",
+        "title": "",
+        "dataSourceId": "aa13ebff-5f3e-4b32-826e-39a992d827ca"
+      },
+      {
+        "id": "6dfeb70e-17c7-4f75-87df-a39d7aef65bd",
+        "content": "//See how many records are in the table.\nstock\n| count\n",
+        "title": "",
+        "dataSourceId": "aa13ebff-5f3e-4b32-826e-39a992d827ca"
+      }
+    ],
+    "querysetType": "Embedded"
+  }
+}

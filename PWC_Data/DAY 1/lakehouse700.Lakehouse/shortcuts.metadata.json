@@ -1,0 +1,14 @@
+[
+  {
+    "name": "file",
+    "path": "/Files",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "2858dfe8-1995-4432-a237-87d4ec7c7db6",
+        "location": "https://adlsshortcut6766.dfs.core.windows.net",
+        "subpath": "/file"
+      }
+    }
+  }
+]

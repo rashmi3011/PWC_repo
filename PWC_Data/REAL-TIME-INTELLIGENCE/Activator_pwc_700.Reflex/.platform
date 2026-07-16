@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Reflex",
+    "displayName": "Activator_pwc_700"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d5b6e32b-b393-ae24-4472-382bafd0d150"
+  }
+}

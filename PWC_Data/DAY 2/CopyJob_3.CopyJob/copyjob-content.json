@@ -1,0 +1,54 @@
+{
+  "properties": {
+    "jobMode": "Batch",
+    "source": {
+      "type": "ODataResource",
+      "connectionSettings": {
+        "type": "OData",
+        "externalReferences": {
+          "connection": "bcff3122-8c0a-4c63-82c3-9171abae6d00"
+        }
+      },
+      "additionalSettings": {
+        "protocolSettings": {}
+      }
+    },
+    "destination": {
+      "type": "LakehouseTable",
+      "connectionSettings": {
+        "type": "Lakehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "360782da-51da-b228-46df-b6dd5d5f9934",
+          "rootFolder": "Tables"
+        }
+      }
+    },
+    "policy": {
+      "timeout": "0.12:00:00",
+      "retry": 0
+    }
+  },
+  "activities": [
+    {
+      "id": "d5ee26bc-b068-45f0-aed9-7bb1e670aa6d",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "path": "Customers"
+          },
+          "protocolSettings": {}
+        },
+        "destination": {
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "Customers"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false
+      }
+    }
+  ]
+}

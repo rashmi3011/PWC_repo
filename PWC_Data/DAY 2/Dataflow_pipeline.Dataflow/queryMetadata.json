@@ -1,0 +1,29 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "Dataflow_pipeline",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "sales csv": {
+      "queryId": "236468e3-e397-476b-8d67-b3bc2fb2ef83",
+      "queryName": "sales csv",
+      "loadEnabled": false
+    },
+    "sales csv_DataDestination": {
+      "queryId": "e224b4fa-ada5-43d0-a653-436883fa1de7",
+      "queryName": "sales csv_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"1716cf52-8b35-4f22-b4d1-fe716ec07aab\",\"DatasourceId\":\"8f7bc35a-38c5-4bb3-9fe0-4fc4aa0a8acb\"}"
+    }
+  ]
+}

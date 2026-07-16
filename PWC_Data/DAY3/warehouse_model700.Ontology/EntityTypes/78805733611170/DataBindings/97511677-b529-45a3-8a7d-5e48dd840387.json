@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "97511677-b529-45a3-8a7d-5e48dd840387",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "CustomerKey",
+        "targetPropertyId": "1221930761837787338"
+      },
+      {
+        "sourceColumnName": "CustomerAltKey",
+        "targetPropertyId": "1221930787152918662"
+      },
+      {
+        "sourceColumnName": "Title",
+        "targetPropertyId": "1221930811250952071"
+      },
+      {
+        "sourceColumnName": "FirstName",
+        "targetPropertyId": "1221930831588029319"
+      },
+      {
+        "sourceColumnName": "LastName",
+        "targetPropertyId": "1221930860327655217"
+      },
+      {
+        "sourceColumnName": "AddressLine1",
+        "targetPropertyId": "1221930882239297082"
+      },
+      {
+        "sourceColumnName": "City",
+        "targetPropertyId": "1221930906183090145"
+      },
+      {
+        "sourceColumnName": "StateProvince",
+        "targetPropertyId": "1221930926763781272"
+      },
+      {
+        "sourceColumnName": "CountryRegion",
+        "targetPropertyId": "1221930955970167984"
+      },
+      {
+        "sourceColumnName": "PostalCode",
+        "targetPropertyId": "1221930975083191030"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "c82cd519-c5e9-446a-acc5-b79496e78f30",
+      "itemId": "e7b1749f-f417-4e21-9ad5-e0f23ad1888a",
+      "sourceTableName": "DimCustomer",
+      "sourceSchema": "dbo"
+    }
+  }
+}

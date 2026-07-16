@@ -1,0 +1,173 @@
+{
+  "schema_version": 76,
+  "changeDetection": {
+    "kind": "liveUpdates",
+    "fallbackRefreshRate": "30s",
+    "minRefreshRate": "10s"
+  },
+  "tiles": [
+    {
+      "id": "61340dd7-a0b8-470e-a5f8-45fdd09f1c77",
+      "title": "BidPrice by Symbol",
+      "visualType": "column",
+      "pageId": "af02bf37-9ac9-498b-abd5-111990aa7fd9",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 9,
+        "height": 10
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "775b57d6-b529-40b9-b938-45e0b19fbf21"
+      },
+      "visualOptions": {
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "seriesColors": {},
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumnTitle": "",
+        "xColumn": null,
+        "yColumns": null,
+        "seriesColumns": null,
+        "xAxisScale": "linear",
+        "verticalLine": "",
+        "crossFilter": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "forceAxisTicks": false,
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "cc08bb3b-d1d1-4e3e-af5f-45c65797d391",
+      "title": "BidPrice by Sector",
+      "visualType": "pie",
+      "pageId": "af02bf37-9ac9-498b-abd5-111990aa7fd9",
+      "layout": {
+        "x": 9,
+        "y": 0,
+        "width": 10,
+        "height": 11
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "733c3196-215c-4226-813f-79fd6019356d"
+      },
+      "visualOptions": {
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumn": null,
+        "yColumns": null,
+        "seriesColumns": null,
+        "crossFilter": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "labelDisabled": false,
+        "pie__label": [
+          "name",
+          "percentage"
+        ],
+        "tooltipDisabled": false,
+        "pie__tooltip": [
+          "name",
+          "percentage",
+          "value"
+        ],
+        "pie__orderBy": "size",
+        "pie__kind": "pie",
+        "pie__topNSlices": null,
+        "seriesColors": {},
+        "drillthrough": []
+      }
+    }
+  ],
+  "baseQueries": [
+    {
+      "id": "85768ada-a892-403b-b723-59601d435de5",
+      "queryId": "c730bc11-f1c5-4215-9379-b934ee231a09",
+      "variableName": "Base_query"
+    }
+  ],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "c070daa5-4d05-4de8-b70a-f6f94abbb455",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "kind": "kusto-trident",
+      "clusterUri": "",
+      "name": "eventhouse700",
+      "databaseArtifactId": "c46ec449-5b2d-4d67-a9d7-b4f1ad721787",
+      "database": "ad721787-b4f1-a9d7-4d67-5b2dc46ec449",
+      "workspace": "00000000-0000-0000-0000-000000000000",
+      "id": "8f7062b3-cd06-48a1-adb3-63a3d58cd8f6"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Page 1",
+      "id": "af02bf37-9ac9-498b-abd5-111990aa7fd9"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "8f7062b3-cd06-48a1-adb3-63a3d58cd8f6"
+      },
+      "text": "Base_query\r\n| summarize Trades=count(), AvgPrice=avg(bidPrice) by symbol\r\n| top 10 by Trades\r\n",
+      "id": "775b57d6-b529-40b9-b938-45e0b19fbf21",
+      "usedVariables": [
+        "Base_query"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "8f7062b3-cd06-48a1-adb3-63a3d58cd8f6"
+      },
+      "text": "Base_query\r\n| summarize Trades=count(), AvgPrice=avg(bidPrice) by sector\r\n| sort by Trades desc\r\n",
+      "id": "733c3196-215c-4226-813f-79fd6019356d",
+      "usedVariables": [
+        "Base_query"
+      ]
+    },
+    {
+      "id": "c730bc11-f1c5-4215-9379-b934ee231a09",
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "8f7062b3-cd06-48a1-adb3-63a3d58cd8f6"
+      },
+      "text": "stock\n| where ['time'] > ago(1m)",
+      "usedVariables": []
+    }
+  ],
+  "embeddedApps": []
+}

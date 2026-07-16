@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "8dc989f6-3c1f-4761-a2ce-27133ede73e6",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "DateKey",
+        "targetPropertyId": "1221931027164064459"
+      },
+      {
+        "sourceColumnName": "DateAltKey",
+        "targetPropertyId": "1221931054571766554"
+      },
+      {
+        "sourceColumnName": "DayOfWeek",
+        "targetPropertyId": "1221931079277574214"
+      },
+      {
+        "sourceColumnName": "WeekDayName",
+        "targetPropertyId": "1221931102419818643"
+      },
+      {
+        "sourceColumnName": "DayOfMonth",
+        "targetPropertyId": "1221931126902256459"
+      },
+      {
+        "sourceColumnName": "Month",
+        "targetPropertyId": "1221931145375239575"
+      },
+      {
+        "sourceColumnName": "MonthName",
+        "targetPropertyId": "1221931170137823360"
+      },
+      {
+        "sourceColumnName": "Year",
+        "targetPropertyId": "1221931192873131666"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "c82cd519-c5e9-446a-acc5-b79496e78f30",
+      "itemId": "e7b1749f-f417-4e21-9ad5-e0f23ad1888a",
+      "sourceTableName": "DimDate",
+      "sourceSchema": "dbo"
+    }
+  }
+}

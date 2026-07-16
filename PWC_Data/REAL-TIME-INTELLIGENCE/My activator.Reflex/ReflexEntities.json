@@ -1,0 +1,171 @@
+[
+  {
+    "uniqueIdentifier": "2160f62f-9d1e-44b8-8e23-adfe7cef6d36",
+    "payload": {
+      "name": "NewRTDashboard_1",
+      "description": "Container Description",
+      "type": "kqlQueries"
+    },
+    "type": "container-v1"
+  },
+  {
+    "uniqueIdentifier": "a8649d5a-3e09-4931-bf58-c49076f35ae6",
+    "payload": {
+      "name": "eventhouse700 event",
+      "runSettings": {
+        "executionIntervalInSeconds": 300
+      },
+      "query": {
+        "queryString": "stock\n| take 100"
+      },
+      "eventhouseItem": {
+        "itemId": "ad721787-b4f1-a9d7-4d67-5b2dc46ec449",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemType": "KustoDatabase"
+      },
+      "queryParameters": [],
+      "metadata": {
+        "workspaceId": "c82cd519-c5e9-446a-acc5-b79496e78f30",
+        "dashboardId": "7a43b7bd-b5a6-4393-9436-438268ac7311",
+        "visualId": "2c90004a-0725-4168-84d2-e900d32f0151"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "2160f62f-9d1e-44b8-8e23-adfe7cef6d36"
+      }
+    },
+    "type": "kqlSource-v1"
+  },
+  {
+    "uniqueIdentifier": "df258fbd-3105-4c8a-b71e-e066372cdfb9",
+    "payload": {
+      "name": "eventhouse700 event",
+      "parentContainer": {
+        "targetUniqueIdentifier": "2160f62f-9d1e-44b8-8e23-adfe7cef6d36"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"857e93a0-cf4d-4127-82ba-ead4b8c7330f\",\"name\":\"SourceEventStep\",\"rows\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"a8649d5a-3e09-4931-bf58-c49076f35ae6\"}],\"kind\":\"SourceReference\",\"name\":\"SourceSelector\"}]}],\"templateId\":\"SourceEvent\",\"templateVersion\":\"1.3.0\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "28c8b712-b89b-429f-862b-f9ff3a13e308",
+    "payload": {
+      "name": "time",
+      "parentContainer": {
+        "targetUniqueIdentifier": "2160f62f-9d1e-44b8-8e23-adfe7cef6d36"
+      },
+      "definition": {
+        "type": "Object"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "f2bf0542-8f69-49b1-bcb6-96419b2cc6c0",
+    "payload": {
+      "name": "time",
+      "parentObject": {
+        "targetUniqueIdentifier": "28c8b712-b89b-429f-862b-f9ff3a13e308"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "2160f62f-9d1e-44b8-8e23-adfe7cef6d36"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"3871c832-aeff-4d6f-9613-580ea3ca6443\",\"name\":\"IdPartStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"IdentityPartAttribute\",\"templateVersion\":\"1.3.0\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "16540e29-352d-42ff-b043-c946780502e6",
+    "payload": {
+      "name": "time",
+      "parentObject": {
+        "targetUniqueIdentifier": "28c8b712-b89b-429f-862b-f9ff3a13e308"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "2160f62f-9d1e-44b8-8e23-adfe7cef6d36"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"fdea14dc-cab5-4301-b01b-4f5508da0494\",\"name\":\"IdStructureStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"f2bf0542-8f69-49b1-bcb6-96419b2cc6c0\"}],\"kind\":\"AttributeReference\",\"name\":\"idPart\",\"type\":\"complex\"}],\"kind\":\"IdPart\",\"name\":\"IdPart\"}]}],\"templateId\":\"IdentityTupleAttribute\",\"templateVersion\":\"1.3.0\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "4dedf19f-1713-44c8-bee4-7b1866a9021b",
+    "payload": {
+      "name": "eventhouse700 event",
+      "parentObject": {
+        "targetUniqueIdentifier": "28c8b712-b89b-429f-862b-f9ff3a13e308"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "2160f62f-9d1e-44b8-8e23-adfe7cef6d36"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"cd513cbc-4262-4363-8fd5-14f3e8477792\",\"name\":\"SplitEventStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"df258fbd-3105-4c8a-b71e-e066372cdfb9\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"time\"},{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"f2bf0542-8f69-49b1-bcb6-96419b2cc6c0\"}],\"kind\":\"AttributeReference\",\"name\":\"idPart\",\"type\":\"complex\"}],\"kind\":\"FieldIdMapping\",\"name\":\"FieldIdMapping\"},{\"arguments\":[{\"name\":\"isAuthoritative\",\"type\":\"boolean\",\"value\":true}],\"kind\":\"EventOptions\",\"name\":\"SplitEventOptions\"}]}],\"templateId\":\"SplitEvent\",\"templateVersion\":\"1.3.0\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "0b1c27f0-3774-494b-8550-f9d2d046a0a7",
+    "payload": {
+      "name": "bidPrice",
+      "parentObject": {
+        "targetUniqueIdentifier": "28c8b712-b89b-429f-862b-f9ff3a13e308"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "2160f62f-9d1e-44b8-8e23-adfe7cef6d36"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"5b967cb6-6973-40c2-a923-d8672200ddd1\",\"name\":\"EventSelectStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"4dedf19f-1713-44c8-bee4-7b1866a9021b\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"bidPrice\"}],\"kind\":\"EventField\",\"name\":\"EventFieldSelector\"}]},{\"id\":\"addbc04a-0fae-4b2e-a206-e277d76827ff\",\"name\":\"EventComputeStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.3.0\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "99c004ec-1515-426a-aee6-f49bd7c69cf7",
+    "payload": {
+      "name": "bidPrice",
+      "parentObject": {
+        "targetUniqueIdentifier": "28c8b712-b89b-429f-862b-f9ff3a13e308"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "2160f62f-9d1e-44b8-8e23-adfe7cef6d36"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"281f9a9a-cd7d-4c34-9ca9-7ed77e678aff\",\"name\":\"EventSelectStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"4dedf19f-1713-44c8-bee4-7b1866a9021b\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"bidPrice\"}],\"kind\":\"EventField\",\"name\":\"EventFieldSelector\"}]},{\"id\":\"2ef468c8-6ff0-4c72-ba29-978a9a5945b5\",\"name\":\"EventComputeStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.3.0\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "425dd12f-a1ad-431f-b444-f9637fbb6c7a",
+    "payload": {
+      "name": "rule_tile1",
+      "parentObject": {
+        "targetUniqueIdentifier": "28c8b712-b89b-429f-862b-f9ff3a13e308"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "2160f62f-9d1e-44b8-8e23-adfe7cef6d36"
+      },
+      "definition": {
+        "type": "Rule",
+        "instance": "{\"templateId\":\"AttributeTrigger\",\"templateVersion\":\"1.3.0\",\"steps\":[{\"name\":\"ScalarSelectStep\",\"id\":\"0763d2f4-471d-411f-a9b1-3015acca3bb6\",\"rows\":[{\"name\":\"AttributeSelector\",\"kind\":\"Attribute\",\"arguments\":[{\"kind\":\"AttributeReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"0b1c27f0-3774-494b-8550-f9d2d046a0a7\"}],\"name\":\"attribute\"}]}]},{\"name\":\"ScalarDetectStep\",\"id\":\"dbe17402-2d6c-4258-a8bb-e4c8889b0fdc\",\"rows\":[{\"name\":\"AnyValueChange\",\"kind\":\"AnyValueChange\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Changes\"}]},{\"name\":\"OccurrenceOption\",\"kind\":\"EachTime\",\"arguments\":[]}]},{\"name\":\"ActStep\",\"id\":\"22ee7eb2-2136-4b14-b14d-c6f966002e5b\",\"rows\":[{\"name\":\"TeamsBinding\",\"kind\":\"TeamsMessage\",\"arguments\":[{\"name\":\"messageLocale\",\"type\":\"string\",\"value\":\"en-us\"},{\"name\":\"recipients\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"user1Fabric@rashmi3011soutlook.onmicrosoft.com\"}]},{\"name\":\"headline\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"Activator alert\"}]},{\"name\":\"optionalMessage\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"The condition has been met\"}]},{\"name\":\"additionalInformation\",\"type\":\"array\",\"values\":[{\"kind\":\"NameReferencePair\",\"type\":\"complex\",\"arguments\":[{\"name\":\"name\",\"type\":\"string\",\"value\":\"bidPrice\"},{\"kind\":\"AttributeReference\",\"type\":\"complexReference\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"99c004ec-1515-426a-aee6-f49bd7c69cf7\"}],\"name\":\"reference\"}]}]}]}]}]}",
+        "settings": {
+          "shouldRun": true,
+          "shouldApplyRuleOnUpdate": false
+        }
+      }
+    },
+    "type": "timeSeriesView-v1"
+  }
+]

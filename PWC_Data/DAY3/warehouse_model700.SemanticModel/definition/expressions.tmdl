@@ -1,0 +1,11 @@
+expression 'DirectLake - warehouse_pwc' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/c82cd519-c5e9-446a-acc5-b79496e78f30/e7b1749f-f417-4e21-9ad5-e0f23ad1888a", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: b65eaf3e-b823-473a-ab8e-53e1e2c01156
+
+	annotation PBI_IncludeFutureArtifacts = False
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[table1-Clone]"}},"objectType":"Table"}]
+

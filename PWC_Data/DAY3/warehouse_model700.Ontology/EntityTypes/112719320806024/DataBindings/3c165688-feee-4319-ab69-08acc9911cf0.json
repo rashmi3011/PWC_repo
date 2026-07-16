@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "3c165688-feee-4319-ab69-08acc9911cf0",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "SalesOrderKey",
+        "targetPropertyId": "1221931236515346792"
+      },
+      {
+        "sourceColumnName": "SalesOrderDateKey",
+        "targetPropertyId": "1221931257364229095"
+      },
+      {
+        "sourceColumnName": "ProductKey",
+        "targetPropertyId": "1221931280851519433"
+      },
+      {
+        "sourceColumnName": "CustomerKey",
+        "targetPropertyId": "1221931302934635438"
+      },
+      {
+        "sourceColumnName": "Quantity",
+        "targetPropertyId": "1221931326217201822"
+      },
+      {
+        "sourceColumnName": "SalesTotal",
+        "targetPropertyId": "1221931350512626044"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "c82cd519-c5e9-446a-acc5-b79496e78f30",
+      "itemId": "e7b1749f-f417-4e21-9ad5-e0f23ad1888a",
+      "sourceTableName": "FactSalesOrder",
+      "sourceSchema": "dbo"
+    }
+  }
+}

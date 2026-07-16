@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "ecc8038e-c469-4987-9dd9-0c7a4c07a1b5",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "ProductKey",
+        "targetPropertyId": "1221930477045186457"
+      },
+      {
+        "sourceColumnName": "ProductAltKey",
+        "targetPropertyId": "1221930531531793262"
+      },
+      {
+        "sourceColumnName": "ProductName",
+        "targetPropertyId": "1221930563160076958"
+      },
+      {
+        "sourceColumnName": "Category",
+        "targetPropertyId": "1221930589717168017"
+      },
+      {
+        "sourceColumnName": "ListPrice",
+        "targetPropertyId": "1221930612757193411"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "c82cd519-c5e9-446a-acc5-b79496e78f30",
+      "itemId": "e7b1749f-f417-4e21-9ad5-e0f23ad1888a",
+      "sourceTableName": "DimProduct",
+      "sourceSchema": "dbo"
+    }
+  }
+}

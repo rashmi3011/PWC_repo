@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Warehouse",
+    "displayName": "warehouse_pwc",
+    "description": ""
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3ad1888a-e0f2-9ad5-4e21-f417e7b1749f"
+  }
+}

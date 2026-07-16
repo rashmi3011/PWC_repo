@@ -1,0 +1,109 @@
+{
+  "schema_version": 76,
+  "changeDetection": {
+    "kind": "liveUpdates",
+    "fallbackRefreshRate": "5m",
+    "minRefreshRate": "10s"
+  },
+  "tiles": [
+    {
+      "id": "2c90004a-0725-4168-84d2-e900d32f0151",
+      "title": "New Tile",
+      "visualType": "column",
+      "pageId": "14e0c602-323e-4a79-81cd-639555e681be",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 24,
+        "height": 8
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "de757b7f-12c1-42c4-96b7-85760cde3f64"
+      },
+      "visualOptions": {
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "seriesColors": {},
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumnTitle": "",
+        "xColumn": null,
+        "yColumns": [
+          "bidPrice"
+        ],
+        "seriesColumns": null,
+        "xAxisScale": "linear",
+        "verticalLine": "",
+        "crossFilter": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "forceAxisTicks": false,
+        "drillthrough": [],
+        "selectedDataOnLoad": {
+          "all": true,
+          "limit": 10
+        }
+      }
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "7225d848-334d-4ec3-8c49-680a47f76796",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "82aa2be5-ce61-4b66-b00e-1f32e9273d94",
+      "kind": "kusto-trident",
+      "name": "eventhouse700",
+      "clusterUri": "",
+      "databaseArtifactId": "c46ec449-5b2d-4d67-a9d7-b4f1ad721787",
+      "database": "ad721787-b4f1-a9d7-4d67-5b2dc46ec449",
+      "workspace": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Page 1",
+      "id": "14e0c602-323e-4a79-81cd-639555e681be"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "82aa2be5-ce61-4b66-b00e-1f32e9273d94"
+      },
+      "text": "stock\n| take 100",
+      "id": "de757b7f-12c1-42c4-96b7-85760cde3f64",
+      "usedVariables": []
+    }
+  ],
+  "embeddedApps": []
+}

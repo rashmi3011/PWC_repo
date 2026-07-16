@@ -1,0 +1,44 @@
+{
+  "eventTypes": [
+    {
+      "id": "new_schema",
+      "description": "hhhg",
+      "format": "CloudEvents/1.0",
+      "envelopeMetadata": {
+        "id": {
+          "type": "string",
+          "required": true
+        },
+        "type": {
+          "type": "string",
+          "required": true,
+          "value": "new_schema"
+        },
+        "source": {
+          "type": "string",
+          "required": true
+        },
+        "specversion": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "schemaUrl": "#/schemas/new_schema",
+      "schemaFormat": "Avro/1.12.0"
+    }
+  ],
+  "schemas": [
+    {
+      "id": "new_schema",
+      "format": "Avro/1.12.0",
+      "versions": [
+        {
+          "id": "v1",
+          "format": "Avro/1.12.0",
+          "schema": "{\n \"fields\": [\n  {\n   \"name\": \"new\",\n   \"type\": \"long\",\n   \"doc\": \"captures field\"\n  }\n ],\n \"type\": \"record\",\n \"name\": \"new_schema\"\n}",
+          "ancestor": "v1"
+        }
+      ]
+    }
+  ]
+}
